@@ -1,0 +1,49 @@
+body {
+    font-family: 'EB Garamond', Courier, monospace;
+    background-color: #2b1300;
+    color: #E3995F;
+}
+
+.navbar {
+    font-size: 1,5rem;
+    font-weight: 100;
+}
+.navbar .navbar-brand, .nav-link {
+    color: whitesmoke;
+}
+
+.navbar .nav-link:focus,
+.navbar .nav-link:hover {
+    color: #E3995F;
+}
+.navbar-brand {
+    text-transform: uppercase;
+}
+
+.navbar-toggler-icon {
+    filter: brightness(100);
+}
+
+.img-museum {
+    opacity: 0.6;
+}
+.img-dino {
+    opacity: 0.3;
+}
+.title-head h1{
+    font-size: 3rem;
+    font-weight: 100;
+    text-transform: uppercase;
+}
+
+.blurb h2 {
+    font-weight: 100;
+    font-size: 2rem;
+    text-transform: uppercase;
+}
+.blurb p {
+    color: whitesmoke;
+    font-weight: 100;
+    font-size: 1.125rem;
+    line-height: 1.5;
+}
