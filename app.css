@@ -1,49 +1,246 @@
-body {
-    font-family: 'EB Garamond', Courier, monospace;
-    background-color: #2b1300;
-    color: #E3995F;
+:root {
+    --cokelat: #2b1300;
+    --oranye: #e3995f;
+    scroll-padding-top: 4rem;
 }
+
+body {
+    background-color: var(--cokelat);
+    color: var(--oranye);
+    font-family: 'EB Garamond', Garamond, Georgia, serif;
+    font-size: 1.25rem;
+}
+
+h1,
+h2 {
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+h2 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+p {
+    color: whitesmoke;
+    text-wrap: pretty;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Navigasi */
 
 .navbar {
-    font-size: 1,5rem;
-    font-weight: 100;
-}
-.navbar .navbar-brand, .nav-link {
-    color: whitesmoke;
+    height: 4rem;
+    background-color: var(--cokelat);
+    font-size: clamp(1rem, 4vw, 1.25rem);
 }
 
-.navbar .nav-link:focus,
-.navbar .nav-link:hover {
-    color: #E3995F;
-}
 .navbar-brand {
+    font-size: inherit;
     text-transform: uppercase;
 }
 
-.navbar-toggler-icon {
-    filter: brightness(100);
-}
-
-.img-museum {
-    opacity: 0.6;
-}
-.img-dino {
-    opacity: 0.3;
-}
-.title-head h1{
-    font-size: 3rem;
-    font-weight: 100;
-    text-transform: uppercase;
-}
-
-.blurb h2 {
-    font-weight: 100;
-    font-size: 2rem;
-    text-transform: uppercase;
-}
-.blurb p {
+.navbar .navbar-brand,
+.navbar .nav-link {
     color: whitesmoke;
-    font-weight: 100;
-    font-size: 1.125rem;
-    line-height: 1.5;
+}
+
+.navbar .navbar-brand:hover,
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible {
+    color: var(--oranye);
+}
+
+/* Pembuka */
+
+h1 {
+    font-size: clamp(3rem, 14vw, 6rem);
+}
+
+header div {
+    position: relative;
+    max-width: 40rem;
+    margin: -2.5rem auto 0;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+header img {
+    mask-image: linear-gradient(#000 75%, transparent);
+}
+
+/* Di layar lebar, judul menempati dinding gelap di kanan atas foto. */
+@media (width >= 992px) {
+    header {
+        display: grid;
+        height: calc(100vh - 4rem);
+        min-height: 28rem;
+        max-height: 62rem;
+    }
+
+    header > * {
+        grid-area: 1 / 1;
+        min-height: 0;
+    }
+
+    header img {
+        width: 75%;
+        height: 100%;
+        object-fit: cover;
+        mask-image: linear-gradient(to right, #000 70%, transparent);
+    }
+
+    header div {
+        justify-self: end;
+        width: 42%;
+        max-width: none;
+        margin: 0;
+        padding: 10vh 3rem 0 0;
+        text-align: left;
+    }
+
+    h1 {
+        font-size: clamp(3.5rem, 6vw, 7.5rem);
+    }
+}
+
+/* Koleksi */
+
+section {
+    padding-block: clamp(3.5rem, 9vw, 8rem);
+}
+
+/* Tiket */
+
+.tiket {
+    display: flex;
+    max-width: 52rem;
+    margin: 0 auto 1.5rem;
+    background-color: var(--oranye);
+    color: var(--cokelat);
+}
+
+.tiket .isi {
+    flex: 1;
+    padding: 2.5rem;
+}
+
+.tiket label {
+    display: grid;
+    grid-template-columns: 1fr auto 4.5rem;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--cokelat);
+}
+
+.tiket input {
+    width: 100%;
+    border: 1px solid var(--cokelat);
+    background-color: #f0b685;
+    color: inherit;
+    text-align: center;
+}
+
+.tiket input:focus-visible {
+    outline: 2px solid var(--cokelat);
+}
+
+.sobekan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 16rem;
+    padding: 2rem;
+    border-left: 2px dashed var(--cokelat);
+}
+
+.sobekan img {
+    margin-bottom: auto;
+    filter: brightness(0);
+    opacity: 0.8;
+}
+
+.sobekan output {
+    font-size: 2.25rem;
+    line-height: 1.1;
+}
+
+/* Lubang setengah lingkaran di kedua ujung garis sobek. */
+.sobekan::before,
+.sobekan::after {
+    position: absolute;
+    left: calc(-0.75rem - 1px);
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--cokelat);
+    content: '';
+}
+
+.sobekan::before {
+    top: -0.75rem;
+}
+
+.sobekan::after {
+    bottom: -0.75rem;
+}
+
+#tiket p {
+    text-align: center;
+}
+
+@media (width < 768px) {
+    .tiket {
+        flex-direction: column;
+    }
+
+    .tiket .isi {
+        padding: 2rem 1.5rem;
+    }
+
+    .tiket label {
+        gap: 1rem;
+    }
+
+    .sobekan {
+        width: auto;
+        padding: 1.5rem;
+        border-top: 2px dashed var(--cokelat);
+        border-left: 0;
+    }
+
+    .sobekan img {
+        width: 10rem;
+        margin: 0 0 1rem;
+    }
+
+    .sobekan::before,
+    .sobekan::after {
+        top: calc(-0.75rem - 1px);
+        bottom: auto;
+        left: -0.75rem;
+    }
+
+    .sobekan::after {
+        right: -0.75rem;
+        left: auto;
+    }
+}
+
+footer {
+    padding-block: 1.5rem 2.5rem;
+    font-size: 1rem;
+}
+
+footer a {
+    color: inherit;
 }
